@@ -1,60 +1,79 @@
-# Precifica Artesanal
+# 🧁 Precifica Artesanal
 
-Aplicativo em português para calcular preços de venda e organizar produtos, serviços e vendas de um pequeno negócio artesanal. No Windows, o Precifica funciona em uma janela desktop própria; não é necessário abrir um navegador.
+**Uma ferramenta para ajudar artesãos e pequenos produtores a calcular preços, organizar produtos e registrar vendas.**
+
+O Precifica reúne a calculadora de preços, o catálogo e o histórico de vendas em um aplicativo local. No Windows, pode ser aberto em uma janela desktop própria, sem iniciar um navegador manualmente.
+
+> Projeto de portfólio em desenvolvimento, criado para fins de aprendizado e demonstração.
+
+## ✨ Funcionalidades
+
+- 🧮 **Calculadora de preços:** materiais, custos extras, mão de obra, quantidade, taxas e margem.
+- 📦 **Catálogo:** cadastro, edição e remoção de produtos e serviços, com preço e custo.
+- 💰 **Registro de vendas:** registre vários itens e quantidades em uma venda.
+- 📜 **Histórico:** consulte as vendas associadas ao perfil conectado.
+- 👤 **Perfis:** crie um perfil com nickname e senha; os dados são separados por conta.
+- 🗄️ **Armazenamento local:** os dados ficam em SQLite no computador, sem sincronização na nuvem.
 
 ## Instalar a primeira versão no Windows
 
 1. Abra a página de [Releases do Precifica](https://github.com/Patricker487/precifica-artesanal/releases).
-2. Na versão mais recente, baixe o arquivo `Precifica.exe` e salve-o em uma pasta do computador. O aplicativo não precisa de instalação nem de Python.
-3. Abra `Precifica.exe`. Na primeira execução, o Windows pode solicitar confirmação para abrir o arquivo; confirme somente se ele foi baixado da página oficial do repositório.
-4. Se o aplicativo informar que falta o WebView2 Runtime, instale o [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) e abra o Precifica novamente. Esse componente já vem na maioria dos computadores com Windows 10 e 11.
-5. Na tela inicial do Precifica, escolha **Criar perfil**, informe um nickname e crie uma senha com pelo menos 8 caracteres. Use **Entrar** nas próximas vezes.
+2. Na versão mais recente, baixe `Precifica.exe` e salve-o em uma pasta do computador. Não é necessário instalar Python nem executar um instalador.
+3. Abra `Precifica.exe`. Se o aplicativo informar que falta o WebView2 Runtime, instale o [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) e tente novamente. Ele já está disponível na maioria das instalações atuais do Windows 10 e 11.
+4. Na tela de acesso, escolha **Criar perfil**, informe um nickname e uma senha com pelo menos 8 caracteres. Nas próximas vezes, use **Entrar**.
 
-O executável é um aplicativo desktop; o WebView2 exibe a interface dentro da própria janela. O Precifica inicia um serviço local apenas enquanto está aberto, sem publicar seus dados na internet.
+O WebView2 mostra a interface dentro da janela do Precifica. O aplicativo inicia um serviço local somente enquanto está aberto; não publica seus dados na internet.
 
-## Como usar
+## Como funciona
 
 ### Calcular um preço
 
-Na calculadora, informe os custos de materiais e do lote, as horas de trabalho e o valor da sua hora. Defina também quantas unidades o lote produz, as taxas da venda e a margem desejada. O Precifica apresenta o custo por unidade, o preço sugerido, o lucro estimado e a margem real.
+Informe materiais e outros custos do lote, horas de trabalho, valor da hora, unidades produzidas, taxas e margem desejada. O Precifica apresenta o custo por unidade, preço sugerido, lucro estimado e margem real.
 
-O cálculo considera:
-
-- **Custo do lote** = materiais + outros custos + (horas de trabalho × valor da hora).
+- **Custo do lote** = materiais + outros custos + (horas × valor da hora).
 - **Custo por unidade** = custo do lote ÷ unidades produzidas.
 - **Preço sugerido** = custo por unidade ÷ (1 − taxas − margem).
 
-Taxas e margem são percentuais sobre o preço de venda; a soma delas precisa ser inferior a 100%. O resultado é uma estimativa: confira se todos os custos foram incluídos antes de definir o preço final.
+Taxas e margem são percentuais sobre o preço de venda; sua soma deve ser inferior a 100%. O resultado é uma estimativa, então confira se todos os custos foram incluídos antes de definir o preço final.
 
-### Organizar catálogo e vendas
+### Catálogo e vendas
 
-- Em **Meu catálogo**, cadastre produtos e serviços com descrição, preço e custo. Os itens podem ser editados ou removidos.
-- Em **Registrar venda**, escolha os itens do catálogo, informe as quantidades e registre a venda com uma observação opcional.
-- Em **Meu histórico**, consulte as vendas registradas no perfil.
+Em **Meu catálogo**, cadastre produtos ou serviços com descrição, tipo, preço e custo. Em **Registrar venda**, escolha os itens e quantidades e salve a venda, com uma observação opcional. **Meu histórico** mostra as vendas do perfil conectado. O registro da venda preserva os nomes e valores usados, mesmo que o item seja removido do catálogo depois.
 
-Os dados do catálogo e das vendas ficam associados ao perfil conectado. O histórico mantém os valores e nomes dos itens registrados na venda, mesmo se o item sair do catálogo depois.
+## Executar pelo código-fonte
 
-## Dados e privacidade
-
-- O Precifica usa um banco SQLite local e não sincroniza informações com a nuvem.
-- No executável, o banco de dados e o log ficam em `%LOCALAPPDATA%\Precifica` (`precifica.db` e `precifica.log`).
-- Na primeira execução, se houver um `precifica.db` ao lado do executável ou nas pastas próximas, o Precifica o copia para a pasta local. O arquivo original não é removido.
-- Para fazer backup, feche o aplicativo e copie `%LOCALAPPDATA%\Precifica\precifica.db` para outro local seguro. Para atualizar o aplicativo, baixe e substitua o executável; não apague a pasta de dados.
-- Perfis antigos sem senha definem uma senha no primeiro acesso. Faça isso apenas para o perfil correto.
-
-## Executar ou gerar pelo código-fonte
-
-Para executar em uma janela desktop, no Windows com Python instalado:
+Clone o repositório ou baixe o ZIP e abra a pasta do projeto no terminal. No Windows, você pode criar e ativar um ambiente virtual:
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+```
+
+Para abrir a janela desktop, execute:
+
+```powershell
 python desktop_app.py
 ```
 
-Para usar a versão web durante o desenvolvimento, execute `python app.py` e acesse `http://127.0.0.1:5000`.
+Isso requer o WebView2 Runtime. Para executar a versão web de desenvolvimento, use `python app.py` e acesse `http://127.0.0.1:5000` no navegador.
 
-Para gerar `dist\Precifica.exe` e um atalho do Windows, execute `gerar_exe.bat`.
+Para gerar o executável e um atalho do Windows, execute `gerar_exe.bat`.
+
+## Dados, privacidade e segurança
+
+- Ao executar pelo código-fonte, o banco `precifica.db` fica na pasta do projeto. No executável, o banco e o log ficam em `%LOCALAPPDATA%\Precifica`.
+- Na primeira execução do executável, um banco existente ao lado dele ou nas pastas próximas é copiado para a pasta local; o original não é removido.
+- Para fazer backup no Windows, feche o aplicativo e copie `%LOCALAPPDATA%\Precifica\precifica.db` para outro local seguro. Ao atualizar o executável, não apague essa pasta.
+- O arquivo de banco não é distribuído no repositório, para evitar publicar dados pessoais.
+- As senhas são armazenadas como hashes. Perfis antigos sem senha definem uma senha no primeiro acesso; faça isso apenas para o perfil correto.
+
+Este é um projeto de portfólio e não deve ser considerado pronto para uso comercial em produção. Revise a configuração de segurança antes de disponibilizá-lo publicamente.
 
 ## Tecnologias
 
-Python, Flask, SQLite, pywebview, HTML, CSS, JavaScript e PyInstaller.
+HTML, CSS, JavaScript, Python, Flask, SQLite, pywebview e PyInstaller.
+
+## Autor
+
+Desenvolvido por [Patricker487](https://github.com/Patricker487).
