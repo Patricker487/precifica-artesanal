@@ -1,10 +1,39 @@
 
+import os
+import shutil
 import sqlite3
+import sys
 from pathlib import Path
 
-# Mantém o banco na pasta principal do projeto.
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "precifica.db"
+
+
+def caminho_banco():
+    if not getattr(sys, "frozen", False):
+        return BASE_DIR / "precifica.db"
+
+    pasta_dados = Path(
+        os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local")
+    ) / "Precifica"
+    destino = pasta_dados / "precifica.db"
+
+    if not destino.exists():
+        pasta_executavel = Path(sys.executable).resolve().parent
+        candidatos = (
+            pasta_executavel / "precifica.db",
+            pasta_executavel.parent / "precifica.db",
+            pasta_executavel.parent.parent / "precifica.db",
+        )
+        for origem in candidatos:
+            if origem.is_file() and origem.resolve() != destino.resolve():
+                pasta_dados.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(origem, destino)
+                break
+
+    return destino
+
+
+DB_PATH = caminho_banco()
 
 
 def conectar():
@@ -15,6 +44,7 @@ def conectar():
 
 
 def inicializar_banco():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with conectar() as conexao:
         conexao.executescript("""
             CREATE TABLE IF NOT EXISTS empreendedores (
